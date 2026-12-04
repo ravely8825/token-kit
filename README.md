@@ -8,6 +8,7 @@
 | 파일 | 내용 | 누가 보나 |
 |---|---|---|
 | `AGENTS.md` | 변수(토큰) 규칙. `token-docs/docs.json`에서 자동으로 만든다 | AI |
+| `figma-variables.md` | 피그마 파일에 실제로 등록된 변수 목록(이름·값·Scope·설명). 피그마에서 뽑아 만든다 | AI · 사람 |
 | `doc-guide.md` | 키트 문서를 쓰고 고치는 규칙. `doc-guide/docs.json`에서 자동으로 만든다 | AI |
 | `token-docs/` | Token Docs 원본(`docs.json`)과 화면(`index.html`) | 사람 · AI |
 | `doc-guide/` | Doc Guide 원본(`docs.json`)과 화면(`index.html`) | 사람 · AI |
@@ -21,7 +22,7 @@
 
 ## 다른 AI에게 시킬 때
 
-"작업 전에 token-kit 저장소의 AGENTS.md를 읽고, 그 규칙대로 작업해"라고 지시한다.
+"작업 전에 token-kit 저장소의 AGENTS.md(규칙)와 figma-variables.md(실제 변수 목록)를 읽고, 그 규칙대로 작업해"라고 지시한다.
 
 ## 관련 링크
 
