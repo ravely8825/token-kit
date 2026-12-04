@@ -2201,7 +2201,7 @@
        ],
        [
         "6",
-        "primitive 색은 기본 색(primary · secondary · gray · danger · warning · success · info)으로 묶고 단계는 0~100, 50 기준, 10 간격(KRDS). 숫자가 클수록 진하다(0이 가장 밝다)",
+        "primitive 색은 기본 색(primary · secondary · gray · danger · warning · success · info)으로 묶고 단계는 0~100, 50 기준, 10 간격(KRDS). 숫자가 클수록 진하다(0이 가장 밝다). 옅은 끝 5와 짙은 끝 95는 예외로 허용한다(옅은 배경처럼 10보다 옅은 색이 필요할 때)",
         "• color/primary/50",
         "확정"
        ],
@@ -2370,7 +2370,7 @@
        [
         "responsive",
         "용도 + 화면 크기에 따라 무엇이 바뀌나",
-        "• typo/body-m/size: 본문 기본 크기. 모바일에서 한 단계 작아진다",
+        "• typo/heading-1/size: 페이지 제목 크기. 태블릿·모바일로 갈수록 한 단계씩 작아진다",
         "확정"
        ]
       ]

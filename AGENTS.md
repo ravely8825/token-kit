@@ -442,7 +442,7 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | 3 | 01-vocabulary에 있는 단어만 쓴다. 새 단어는 사전에 먼저 추가 (숫자·글꼴 이름 같은 값은 예외). 한 단어는 한 가지 뜻으로만 쓴다 | - | 확정 |
 | 4 | 줄임말은 사전에 등록된 것만: typo · bg · info · 크기 단계(2xs~2xl) | • typo/size/16<br>• color/bg/base/default | 확정 |
 | 5 | 색 용도 이름(theme) 앞에 color/ 를 붙인다 | • color/text/default | 확정 |
-| 6 | primitive 색은 기본 색(primary · secondary · gray · danger · warning · success · info)으로 묶고 단계는 0~100, 50 기준, 10 간격(KRDS). 숫자가 클수록 진하다(0이 가장 밝다) | • color/primary/50 | 확정 |
+| 6 | primitive 색은 기본 색(primary · secondary · gray · danger · warning · success · info)으로 묶고 단계는 0~100, 50 기준, 10 간격(KRDS). 숫자가 클수록 진하다(0이 가장 밝다). 옅은 끝 5와 짙은 끝 95는 예외로 허용한다(옅은 배경처럼 10보다 옅은 색이 필요할 때) | • color/primary/50 | 확정 |
 | 7 | primitive 숫자는 이름 = 실제 값 (KRDS의 순번 number/8=16 방식은 쓰지 않음) | • spacing/16 = 16 | 확정 |
 | 8 | semantic 이름은 값이 아니라 역할로 짓는다 | • color/bg/brand/default (O)<br>• color/bg/blue/default (X) | 확정 |
 | 9 | 크기 단계는 2xs·xs·s·m·l·xl·2xl로 통일한다 (radius도 s·m·l). 2xl은 예정 | • radius/s<br>• radius/m | 확정 |
@@ -475,7 +475,7 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | primitive | 비워 둔다 (화면에 직접 쓰지 않음) | - | 확정 |
 | semantic | 용도 + 언제 쓰나 | • spacing/gap/s: 가까운 요소 사이 간격. 버튼 안 아이콘과 글자 사이 | 확정 |
 | theme | 용도 + 언제 쓰나 + 헷갈리면 대신 쓸 변수 | • color/bg/brand/default: 가장 중요한 행동 하나의 바탕. 덜 중요하면 color/bg/neutral/default | 확정 |
-| responsive | 용도 + 화면 크기에 따라 무엇이 바뀌나 | • typo/body-m/size: 본문 기본 크기. 모바일에서 한 단계 작아진다 | 확정 |
+| responsive | 용도 + 화면 크기에 따라 무엇이 바뀌나 | • typo/heading-1/size: 페이지 제목 크기. 태블릿·모바일로 갈수록 한 단계씩 작아진다 | 확정 |
 
 ### 05. Code syntax (코드 이름)
 
