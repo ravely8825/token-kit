@@ -2,13 +2,20 @@ import json,sys
 d=json.load(open(sys.argv[1]))
 m=d['meta']
 L=[]
-L.append(f"# {m['kit']} 토큰 규칙 (Token Docs {m['version']})\n")
-L.append("> 이 파일은 `docs.json`에서 자동으로 만든다. 직접 고치지 말고 `docs.json`을 고친 뒤 다시 만든다.\n")
+L.append(f"# {m['kit']} {m.get('title','')} ({m['version']})\n")
+L.append(f"> 이 파일은 `{sys.argv[1]}`에서 자동으로 만든다. 직접 고치지 말고 그 파일을 고친 뒤 다시 만든다.\n")
 L.append("## AI 작업 지침\n")
-L.append("- 피그마 변수(토큰)를 만들거나, 이름을 짓거나, 화면에 연결할 때는 이 문서의 규칙을 따른다.")
-L.append("- 상태가 **확정**인 규칙만 따른다. **제안 · 미정 · 예정**은 아직 정해지지 않은 것이므로, 쓰기 전에 사람에게 확인한다.")
-L.append("- **쓰지 않음** 단어는 이름에 쓰지 않고 '대신 쓰는 말'을 쓴다.")
-L.append("- 규칙이 서로 부딪히면 `05 Doc Guide › Sort order`를 따른다.")
+if m.get('title')=='Doc Guide':
+    L.append("- 키트 문서(Token Docs 등)를 쓰거나 고칠 때는 이 문서의 규칙을 따른다.")
+    L.append("- 상태가 **확정**인 규칙만 따른다. 확정이 아닌 것은 쓰기 전에 사람에게 확인한다.")
+    L.append("- 순서를 정할 때 원칙이 서로 부딪히면 `doc-guide › Sort order`에서 번호가 앞선 원칙을 따른다.")
+else:
+    L.append("- 피그마 변수(토큰)를 만들거나, 이름을 짓거나, 화면에 연결할 때는 이 문서의 규칙을 따른다.")
+    L.append("- 상태가 **확정**인 규칙만 따른다. **제안 · 미정 · 예정**은 아직 정해지지 않은 것이므로, 쓰기 전에 사람에게 확인한다.")
+    L.append("- **쓰지 않음** 단어는 이름에 쓰지 않고 '대신 쓰는 말'을 쓴다.")
+    L.append("- 규칙이 서로 부딪히면 `doc-guide.md › Sort order`를 따른다.")
+    L.append("- 다른 문서를 가리킬 때는 `문서 id › 섹션 이름`으로 쓴다 (예: `03-usage › Status`). 문서 id는 각 문서 제목 앞에 있다.")
+    L.append(f"- 키트 문서(Token Docs 등)를 고칠 때는 `doc-guide.md`를 따른다.")
 L.append(f"- 문서 상태: {m['state']} · 날짜: {m['date']} · 피그마 파일: https://www.figma.com/design/{m['figma']['fileKey']}\n")
 def cell(v):
     if isinstance(v,dict):
@@ -22,9 +29,9 @@ for doc in d['docs']:
     if doc.get('kind')=='cover': continue
     if doc['id']=='contents':
         L.append("## 목차\n")
-        for e in doc['toc']: L.append(f"- **{e['title']}** — 역할: {e['role']} / 언제: {e['when']}")
+        for e in doc['toc']: L.append(f"- `{e['page']}` **{e['title']}** — 역할: {e['role']} / 언제: {e['when']}")
         L.append(""); continue
-    L.append(f"## {doc['title']}\n")
+    L.append(f"## {doc['id']} · {doc['title']}\n")
     if doc.get('description'): L.append(doc['description']+"\n")
     for s in doc['sections']:
         if s.get('title'): L.append(f"{'####' if s.get('sub') else '###'} {s['title']}\n")

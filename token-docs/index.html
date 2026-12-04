@@ -1,0 +1,231 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 문서 검토용. 피그마 캔버스 위 문서 프레임을 그대로 미리 본다.
+   IDEA: 피그마 캔버스(어두운 바탕) 위에 놓인 흰 문서 프레임 5장.
+   PICTURE: 프레임 자체가 결과물. 표·태그·안내 상자가 피그마와 같은 모양.
+   COLOUR and TYPE: 키트의 변수 색(gray·primary·status)만 사용. Noto Sans KR(피그마는 Pretendard).
+   LAYOUT: 상단 바 + 문서 바로가기, 아래로 프레임을 순서대로 쌓음. 1360px 기준, 좁으면 표만 가로 스크롤. */
+:root{color-scheme:light dark;--canvas:light-dark(#e6e8ea,#1e2124);--bar:light-dark(#ffffff,#131416);--barink:light-dark(#1e2124,#f4f5f6);--barsub:light-dark(#58616a,#b1b8be);--label:light-dark(#58616a,#b1b8be);
+--ink:#1e2124;--sub:#58616a;--ter:#6d7882;--brand:#256ef4;--subtle:#f4f5f6;--edge:#cdd1d5;--row:#e6e8ea;--info:#e7f4fe;--ok:#228738;--warn:#9e6a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--canvas);font:16px/1.55 "Pretendard","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:var(--bar);color:var(--barink);padding:14px max(4vw,16px);border-bottom:1px solid light-dark(#e6e8ea,#33363d)}
+.top h1{margin:0;font-size:18px;font-weight:700}
+.top p{margin:2px 0 10px;font-size:13px;color:var(--barsub)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.nav a{flex:none;font-size:13px;text-decoration:none;color:var(--barink);border:1px solid light-dark(#cdd1d5,#464c53);border-radius:999px;padding:6px 12px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--brand);color:var(--brand);outline:none}
+main{padding:32px max(4vw,16px) 96px;display:grid;gap:56px;justify-items:center;overflow-x:clip}
+.doc{width:1280px;scroll-margin-top:110px;zoom:var(--z,1)}
+.pages{display:grid;gap:40px}
+.page{width:1280px;height:1810px;background:#fff;color:var(--ink);padding:40px 80px;display:flex;flex-direction:column}
+.pc{flex:1;min-height:0;overflow:hidden}
+.pc>*+*{margin-top:40px}
+.pc>.sec+.sec{margin-top:56px}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub);padding-bottom:16px;margin-bottom:32px;border-bottom:1px solid var(--row)}
+.ph b{color:var(--brand);font-weight:600}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--row);font-size:14px;color:var(--sub)}
+.pf b{color:var(--ink)}
+.cont{font-size:16px;color:var(--ter);font-weight:400;margin-left:8px}
+.flabel{font-size:13px;color:var(--label);margin:0 0 8px}
+.frame{background:#fff;color:var(--ink);padding:clamp(24px,4.7vw,64px);display:grid;gap:40px}
+.head{display:grid;gap:10px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:16px;font-weight:600;color:var(--brand)}
+.head h2{margin:0;font-size:40px;line-height:1.25;font-weight:700}
+.desc{margin:0;font-size:18px}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-size:14px;color:var(--sub);background:var(--subtle);border-radius:4px;padding:3px 10px;white-space:nowrap}
+.tag.l-초안{color:#58616a;background:#f4f5f6;font-weight:600}
+.tag.l-검토{color:#9e6a00;background:#fff3db;font-weight:600}
+.tag.l-배포{color:#228738;background:#eaf6ec;font-weight:600}
+.tag.l-폐기{color:#6d7882;background:#f4f5f6;font-weight:600;text-decoration:line-through}
+.note{background:var(--info);border-radius:12px;padding:18px 22px;font-size:18px;display:flex;gap:10px}
+.note b{color:#0b78cb}
+.contents{display:grid;gap:48px}
+.sec{display:grid;gap:14px;scroll-margin-top:320px}
+.sec h3{margin:0;font-size:26px;font-weight:700}
+.sec h4{margin:0;font-size:20px;font-weight:700}
+.sec .sn{margin:0;font-size:16px;color:var(--sub)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5;table-layout:fixed;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+th,td{white-space:pre-line;text-align:left;vertical-align:top;padding:16px;border-bottom:1px solid var(--row)}
+tr:last-child td{border-bottom:0}
+td.merged{border-bottom:1px solid var(--row)}
+th{background:var(--subtle);font-weight:600;border-bottom:1px solid var(--row);padding:12px 16px 11px}
+td.c0{font-weight:600}
+td.c0.s{font-weight:400}
+td.s{color:var(--sub)}
+td.st{font-weight:600}
+td.pg{font-weight:600;text-align:right}
+table.toc{font-size:16px}
+table.toc td{padding:12px 14px}
+table.toc .lines div{line-height:1.5}
+table.toc .tt{font-size:18px}
+td .tt{font-size:24px;font-weight:700;color:var(--ink);margin-bottom:8px}
+td .tq{font-weight:400;color:var(--sub)}
+td .tw{margin-top:6px;color:var(--ink)}
+td .lines div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7}
+td .lines div:first-child{padding-top:4px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:18px;font-weight:600;color:var(--brand)}
+.flow span{background:#ecf2fe;border-radius:8px;padding:10px 18px}
+.flow i{font-style:normal;color:var(--ter)}
+.cover{flex:1;padding:120px 0 0;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.cover .ck{font-size:28px;font-weight:600;color:var(--brand)}
+.cover h2{margin:20px 0 0;font-size:150px;line-height:1.05;font-weight:700;letter-spacing:-0.02em}
+.cover .cs{margin:28px 0 0;font-size:36px;color:var(--sub)}
+.cover dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:0;border-top:1px solid var(--edge);padding-top:32px}
+.cover dt{font-size:20px;color:var(--ter)}.cover dd{margin:8px 0 0;font-size:28px;font-weight:600}
+/* next */.next{margin:0;padding-top:20px;border-top:1px solid var(--row);font-size:14px;color:var(--sub)}.next b{color:var(--ink)}
+footer{font-size:13px;color:var(--label);text-align:center;padding:0 16px 40px}
+@media(max-width:600px){.frame{gap:28px}.contents{gap:36px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1 id="ttl">피그마 옮기기 전 확인용</h1>
+  <p id="sub">불러오는 중…</p>
+  <nav class="nav" id="nav"></nav>
+</div>
+<main id="main"><p class="flabel">docs.json을 불러오는 중…</p></main>
+<footer>이 페이지와 피그마 문서는 같은 데이터(docs.json)로 그립니다. 내용은 docs.json에서만 고칩니다.</footer>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SC = {"확정":"var(--ok)","제안":"var(--brand)","미정":"var(--warn)","예정":"var(--ter)","쓰지 않음":"var(--ter)"};
+const W = 1280;
+const el = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const cell = (v, k, opt) => {
+  const sub = opt.sub || [];
+  if (v && typeof v === 'object' && v.html !== undefined) return `<td${v.cls ? ` class="${v.cls}"` : ''}>${v.html}</td>`;
+  if (v && typeof v === 'object' && v.page) return `<td class="pg" data-page="${esc(v.page)}"></td>`;
+  if (v && typeof v === 'object' && v.tag) return `<td><span class="tag${v.label ? ' l-' + esc(v.tag) : ''}">${esc(v.tag)}</span></td>`;
+  if (k === opt.status) return `<td class="st" style="color:${SC[v] || 'inherit'}">${esc(v)}</td>`;
+  const cls = [k === 0 ? 'c0' : '', sub.includes(k) ? 's' : ''].filter(Boolean).join(' ');
+  return `<td${cls ? ` class="${cls}"` : ''}${k === 0 ? ` data-v="${esc(v)}"` : ''}>${esc(v)}</td>`;
+};
+const tableShell = (cols, cls, noHead) => {
+  const total = cols.reduce((a, c) => a + c[1], 0);
+  return `<table${cls ? ` class="${cls}"` : ''}><colgroup>${cols.map(c => `<col style="width:${(c[1] / total * 100).toFixed(2)}%">`).join('')}</colgroup>${noHead ? '' : `<thead><tr>${cols.map(c => `<th>${esc(c[0])}</th>`).join('')}</tr></thead>`}<tbody></tbody></table>`;
+};
+const mergeFirst = tb => {
+  let run = null, n = 0;
+  [...tb.rows].forEach(r => {
+    const c = r.cells[0]; if (!c || !c.classList.contains('c0')) { run = null; return; }
+    const v = c.dataset.v;
+    if (run && v && v !== '-' && v === run.dataset.v) { c.remove(); n++; run.rowSpan = n; run.classList.add('merged'); }
+    else { run = c; n = 1; }
+  });
+};
+const secNum = t => (t.match(/^([0-9]+(?:-[0-9]+)?)\./) || [])[1];
+const tocRows = doc => doc.toc.map(e => {
+  const target = DATA.docs.find(x => x.id === e.page) || { sections: [] };
+  const secs = target.sections.filter(s => !s.sub && secNum(s.title || ''));
+  return [
+    { html: `<div class="tt">${esc(e.title)}</div><div class="tq">역할: ${esc(e.role)}</div><div class="tq">언제: ${esc(e.when)}</div>` },
+    { html: `<div class="lines">${secs.map(s => `<div>${esc(s.title)}</div>`).join('')}</div>` },
+    { html: `<div class="lines">${secs.map(s => `<div data-secp="${esc(e.page)}-${secNum(s.title)}"></div>`).join('')}</div>` }
+  ];
+});
+const blocksOf = (doc, cols) => doc.sections.map(s => {
+  let t = null;
+  if (s.toc) t = { cols: [['문서', 500], ['섹션', 560], ['페이지', 172]], rows: tocRows(doc), opt: {}, cls: 'toc' };
+  if (s.table) t = { cols: s.table.cols, rows: s.table.rows, opt: { status: s.table.status, sub: s.table.sub } };
+  if (s.vocab) t = { cols, rows: s.vocab, opt: { status: cols.length - 1, sub: [0, cols.length - 2] } };
+  return { s, t };
+});
+const paginate = (doc, m, host) => {
+  const pages = [];
+  const newPage = first => {
+    const pg = el(`<div class="page"><div class="pc"></div></div>`);
+    if (!first) pg.insertBefore(el(`<div class="ph"><span><b>${esc(doc.eyebrow)}</b> · ${esc(doc.title)}</span><span></span></div>`), pg.firstChild);
+    pg.appendChild(el(`<div class="pf"><span>&nbsp;</span><span class="pn">0</span></div>`));
+    host.appendChild(pg); pages.push(pg); return pg.querySelector('.pc');
+  };
+  const over = pc => pc.scrollHeight > pc.clientHeight + 1;
+  let pc = newPage(true);
+  pc.appendChild(el(`<div class="head"><div class="topline"><div class="eyebrow">${esc(doc.eyebrow)}</div><div class="tags"><span class="tag">${esc(m.version)}</span><span class="tag l-${esc(m.state)}">${esc(m.state)}</span><span class="tag">${esc(m.date)}</span></div></div><h2>${esc(doc.title)}</h2><p class="desc">${esc(doc.description)}</p></div>`));
+  if (doc.note) pc.appendChild(el(`<div class="note"><b>ⓘ</b><span>${esc(doc.note)}</span></div>`));
+  for (const { s, t } of blocksOf(doc, doc.vocabCols)) {
+    const head = `${s.title ? `<${s.sub ? 'h4' : 'h3'}>${esc(s.title)}</${s.sub ? 'h4' : 'h3'}>` : ''}${s.note ? `<p class="sn">${esc(s.note)}</p>` : ''}${s.flow ? `<div class="flow">${s.flow.map(f => `<span>${esc(f)}</span>`).join('<i>→</i>')}</div>` : ''}`;
+    const num = secNum(s.title || '');
+    const key = num ? `${doc.id}-${num}` : '';
+    let sec = el(`<div class="sec"${num ? ` id="${esc(key)}"` : ''}${key ? ` data-sec="${esc(key)}"` : ''}>${head}</div>`); pc.appendChild(sec);
+    if (over(pc)) { sec.remove(); pc = newPage(); pc.appendChild(sec); }
+    if (!t) continue;
+    const probe = newPage(); probe.parentElement.style.visibility = 'hidden';
+    const ps = probe.appendChild(sec.cloneNode(true)); const ptb = ps.appendChild(el(tableShell(t.cols, t.cls))).tBodies[0];
+    t.rows.forEach(r => ptb.appendChild(el(`<table><tbody><tr>${r.map((v, k) => cell(v, k, t.opt)).join('')}</tr></tbody></table>`).rows[0]));
+    const fitsAlone = !over(probe); probe.parentElement.remove(); pages.pop();
+    let tb = sec.appendChild(el(tableShell(t.cols, t.cls))).tBodies[0], moved = !fitsAlone;
+    let none = true;
+    for (const r of t.rows) {
+      const tr = el(`<table><tbody><tr>${r.map((v, k) => cell(v, k, t.opt)).join('')}</tr></tbody></table>`).rows[0];
+      tb.appendChild(tr);
+      if (!over(pc)) { none = false; continue; }
+      if (none && pc.querySelector('.sec') !== sec) {
+        sec.remove(); pc = newPage(); pc.appendChild(sec); none = false;
+        if (!over(pc)) continue;
+      } else if (!moved && pc.querySelector('.sec') !== sec) {
+        sec.remove(); pc = newPage(); pc.appendChild(sec); moved = true;
+        if (!over(pc)) continue;
+      }
+      moved = true;
+      tr.remove(); mergeFirst(tb);
+      pc = newPage();
+      sec = el(`<div class="sec"${key ? ` data-sec="${esc(key)}"` : ''}></div>`); pc.appendChild(sec);
+      const cont = el(tableShell(t.cols, t.cls, true)); cont.style.borderTop = '0'; tb = sec.appendChild(cont).tBodies[0]; tb.appendChild(tr);
+    }
+    mergeFirst(tb);
+  }
+};
+const coverPage = (doc, host) => {
+  host.appendChild(el(`<div class="page"><div class="cover">
+    <div><div class="ck">${esc(doc.kicker)}</div><h2>${esc(doc.title)}</h2><p class="cs">${esc(doc.subtitle)}</p></div>
+    <dl>${doc.info.map(i => `<div><dt>${esc(i[0])}</dt><dd>${i[0] === 'Label(문서 라벨)' ? `<span class="tag l-${esc(i[1])}">${esc(i[1])}</span>` : esc(i[1])}</dd></div>`).join('')}</dl>
+  </div></div>`));
+};
+const fit = () => { const w = document.getElementById('main').clientWidth - 2 * Math.max(16, innerWidth * 0.04); document.documentElement.style.setProperty('--z', Math.min(1, w / W).toFixed(4)); };
+let DATA = null;
+const render = async d => {
+  DATA = d;
+  const m = d.meta;
+  document.getElementById('ttl').textContent = `${m.title || m.kit} · 피그마 옮기기 전 확인용`; document.title = m.title || m.kit;
+  document.getElementById('sub').textContent = `${m.kit} ${m.version} · ${m.state} · ${m.date} · 피그마 페이지: ${m.page} · A4 세로 1280×1810`;
+  document.getElementById('nav').innerHTML = d.docs.map(x => `<a href="#${esc(x.id)}">${esc(x.nav || x.id)}</a>`).join('');
+  try { await document.fonts.ready; } catch (e) {}
+  const main = document.getElementById('main'); main.innerHTML = '';
+  document.documentElement.style.setProperty('--z', 1);
+  for (const doc of d.docs) {
+    const wrap = el(`<section class="doc" id="${esc(doc.id)}"><p class="flabel">${esc(doc.id)}</p><div class="pages"></div></section>`);
+    main.appendChild(wrap);
+    const host = wrap.querySelector('.pages');
+    if (doc.kind === 'cover') coverPage(doc, host); else paginate(doc, m, host);
+  }
+  let n = 0; const start = {};
+  const span = {};
+  main.querySelectorAll('.doc').forEach(w => { start[w.id] = n + 1; w.querySelectorAll('.page').forEach(pg => { n++; const pn = pg.querySelector('.pn'); if (pn) pn.textContent = `P.${n}`; pg.querySelectorAll('[data-sec]').forEach(x => { const k = x.dataset.sec; span[k] = span[k] || [n, n]; span[k][1] = n; }); }); });
+  main.querySelectorAll('[data-secp]').forEach(x => { const r = span[x.dataset.secp]; x.textContent = r ? (r[0] === r[1] ? `P.${r[0]}` : `P.${r[0]}~${r[1]}`) : '-'; });
+  main.querySelectorAll('td[data-page]').forEach(td => { td.textContent = start[td.dataset.page] || '-'; });
+  fit(); addEventListener('resize', fit);
+  const go = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) { t.scrollIntoView(); t.animate?.([{ background: '#fff3db' }, { background: 'transparent' }], { duration: 2000 }); } };
+  go(); addEventListener('hashchange', go);
+};
+fetch('docs.json').then(r => r.json()).then(render).catch(e => {
+  document.getElementById('main').innerHTML = `<p class="flabel">docs.json을 불러오지 못했습니다: ${esc(e.message)}</p>`;
+});
+}
+</script>
+</body>
+</html>
+
+</body></html>

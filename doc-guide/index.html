@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Docs 초안</title>
+<title>문서</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -92,7 +92,7 @@ footer{font-size:13px;color:var(--label);text-align:center;padding:0 16px 40px}
 </head>
 <body>
 <div class="top">
-  <h1>Token Docs 초안 · 피그마 옮기기 전 확인용</h1>
+  <h1 id="ttl">피그마 옮기기 전 확인용</h1>
   <p id="sub">불러오는 중…</p>
   <nav class="nav" id="nav"></nav>
 </div>
@@ -199,6 +199,7 @@ let DATA = null;
 const render = async d => {
   DATA = d;
   const m = d.meta;
+  document.getElementById('ttl').textContent = `${m.title || m.kit} · 피그마 옮기기 전 확인용`; document.title = m.title || m.kit;
   document.getElementById('sub').textContent = `${m.kit} ${m.version} · ${m.state} · ${m.date} · 피그마 페이지: ${m.page} · A4 세로 1280×1810`;
   document.getElementById('nav').innerHTML = d.docs.map(x => `<a href="#${esc(x.id)}">${esc(x.nav || x.id)}</a>`).join('');
   try { await document.fonts.ready; } catch (e) {}

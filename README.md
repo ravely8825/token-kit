@@ -7,16 +7,17 @@
 
 | 파일 | 내용 | 누가 보나 |
 |---|---|---|
-| `docs.json` | 문서 원본. 내용은 여기서만 고친다 | 사람 · AI |
-| `AGENTS.md` | AI용 규칙 문서. `docs.json`에서 자동으로 만든다 | AI |
-| `index.html` | 문서 화면(아티팩트). `docs.json`을 읽어 A4 장으로 그린다 | 사람 |
-| `tools/build-agents.py` | `AGENTS.md`를 다시 만드는 도구 | Claude |
+| `AGENTS.md` | 변수(토큰) 규칙. `token-docs/docs.json`에서 자동으로 만든다 | AI |
+| `doc-guide.md` | 키트 문서를 쓰고 고치는 규칙. `doc-guide/docs.json`에서 자동으로 만든다 | AI |
+| `token-docs/` | Token Docs 원본(`docs.json`)과 화면(`index.html`) | 사람 · AI |
+| `doc-guide/` | Doc Guide 원본(`docs.json`)과 화면(`index.html`) | 사람 · AI |
+| `tools/build-agents.py` | `AGENTS.md`, `doc-guide.md`를 다시 만드는 도구 | Claude |
 
 ## 고치는 순서
 
-1. Claude에게 "token-kit 저장소의 docs.json 업데이트하자"라고 말한다.
-2. Claude가 아티팩트(Token Docs)에 띄우고, 함께 보며 고친다.
-3. 확정되면 Claude가 `AGENTS.md`를 다시 만들고, 승인 후 저장소에 저장한다.
+1. Claude에게 "token-kit 저장소의 token-docs(또는 doc-guide) 업데이트하자"라고 말한다.
+2. Claude가 아티팩트(Token Docs 또는 Doc Guide)에 띄우고, 함께 보며 고친다.
+3. 확정되면 Claude가 `AGENTS.md` · `doc-guide.md`를 다시 만들고, 승인 후 저장소에 저장한다.
 
 ## 다른 AI에게 시킬 때
 
@@ -26,3 +27,4 @@
 
 - 피그마: 00 UI Kit v0.1 https://www.figma.com/design/WzizonLf0iiRRbBYNOVk8n
 - 아티팩트: Token Docs https://claude.ai/artifact/BL36JJZumdtovKWcAiET83
+- 아티팩트: Doc Guide https://claude.ai/artifact/7fgKJyn5F5FTcnKYgWUdoa
