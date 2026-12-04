@@ -9,6 +9,7 @@
 - **쓰지 않음** 단어는 이름에 쓰지 않고 '대신 쓰는 말'을 쓴다.
 - 규칙이 서로 부딪히면 `doc-guide.md › Sort order`를 따른다.
 - 다른 문서를 가리킬 때는 `문서 id › 섹션 이름`으로 쓴다 (예: `03-usage › Status`). 문서 id는 각 문서 제목 앞에 있다.
+- 변수를 만들거나 연결하거나 고칠 때는 `05-ai-operation`의 순서를 따른다 (지금은 제안 상태이므로, 따르되 막히면 사람에게 확인한다).
 - 키트 문서(Token Docs 등)를 고칠 때는 `doc-guide.md`를 따른다.
 - 문서 상태: 검토 · 날짜: 2026-12-05 · 피그마 파일: https://www.figma.com/design/WzizonLf0iiRRbBYNOVk8n
 
@@ -19,6 +20,7 @@
 - `02-variable-structure` **02 Variable Structure (변수 구조)** — 역할: 변수를 어느 컬렉션·그룹에 두고, 어디에 연결할 수 있게 할지 정한다 / 언제: 새 변수를 어느 컬렉션에 만들지 정할 때
 - `03-naming` **03 Naming (이름·설명 규칙)** — 역할: 변수와 스타일의 이름과 설명을 쓰는 법을 정한다 / 언제: 이름을 지을 때
 - `04-usage` **04 Usage (쓰는 법)** — 역할: 화면 요소에 어떤 변수를 고를지 정한다 / 언제: 화면·컴포넌트에 변수를 연결할 때
+- `05-ai-operation` **05 AI Operation (AI 작업 절차)** — 역할: AI가 변수를 만들고 연결하고 검증하는 순서를 정한다 / 언제: AI에게 변수 작업을 시킬 때
 - `changelog` **Changelog (변경 기록)** — 역할: 확정된 규칙이 바뀐 기록을 남긴다 / 언제: 규칙이 바뀐 이유를 확인할 때
 
 ## overview · Overview (개요)
@@ -50,7 +52,7 @@ Token Docs가 왜 필요하고, 무엇이고, 무엇을 다루고, 어떻게 읽
 
 | 구분 | 내용 | 대신 볼 곳 |
 |---|---|---|
-| 다루는 것 | • 쓰는 단어<br>• 두는 곳 (컬렉션·모드·그룹)<br>• 이름 짓는 법<br>• 화면에 고르는 기준 | Token Docs 00~04 |
+| 다루는 것 | • 쓰는 단어<br>• 두는 곳 (컬렉션·모드·그룹)<br>• 이름 짓는 법<br>• 화면에 고르는 기준<br>• AI 작업 순서와 검증 | Token Docs 01~05 |
 | 다루지 않는 것 | 실제 값 (색 코드, px, 글자 크기) | Foundation 페이지 |
 | 다루지 않는 것 | 부품 사용법 (부품 이름, 변형 속성) | Component 가이드 |
 | 다루지 않는 것 | 피그마 파일의 현재 상태 | 피그마 변수 패널 |
@@ -77,13 +79,13 @@ Token Docs가 왜 필요하고, 무엇이고, 무엇을 다루고, 어떻게 읽
 
 표 안의 각 규칙·단어에 붙는 상태. 칸에 보이는 색 글자 그대로가 모양이다.
 
-| 모양 | 뜻 | 위치 |
-|---|---|---|
-| 확정 | 정해진 것. 바꿀 때는 CHANGELOG에 기록 | • 01-vocabulary 표의 Status(상태) 칸<br>• 02-variable-structure 표의 Status(상태) 칸<br>• 03-naming 표의 Status(상태) 칸 |
-| 제안 | 바꾸자고 제안한 것. 확정 전에는 파일 이름을 바꾸지 않음 | • 01-vocabulary 표의 Status(상태) 칸<br>• 02-variable-structure 표의 Status(상태) 칸<br>• 03-naming 표의 Status(상태) 칸 |
-| 미정 | 결정이 필요한 것 | • 01-vocabulary 표의 Status(상태) 칸<br>• 02-variable-structure 표의 Status(상태) 칸<br>• 03-naming 표의 Status(상태) 칸 |
-| 예정 | 아직 없지만 컴포넌트를 만들면서 추가할 것 | • 01-vocabulary 표의 Status(상태) 칸<br>• 02-variable-structure 표의 Status(상태) 칸<br>• 03-naming 표의 Status(상태) 칸 |
-| 쓰지 않음 | 같은 뜻의 다른 단어가 있어 쓰지 않기로 한 말 (01-vocabulary › Not used) | • 01-vocabulary › Not used 표의 Status(상태) 칸 |
+| 모양 | 뜻 | AI 행동 | 위치 |
+|---|---|---|---|
+| 확정 | 정해진 것. 바꿀 때는 CHANGELOG에 기록 | 그대로 적용한다 | • 01-vocabulary 표의 Status(상태) 칸<br>• 02-variable-structure 표의 Status(상태) 칸<br>• 03-naming 표의 Status(상태) 칸 |
+| 제안 | 바꾸자고 제안한 것. 확정 전에는 파일 이름을 바꾸지 않음 | 실행하지 않는다. 의견으로만 본다 | • 01-vocabulary 표의 Status(상태) 칸<br>• 02-variable-structure 표의 Status(상태) 칸<br>• 03-naming 표의 Status(상태) 칸 |
+| 미정 | 결정이 필요한 것 | 필요하면 사람에게 묻는다 | • 01-vocabulary 표의 Status(상태) 칸<br>• 02-variable-structure 표의 Status(상태) 칸<br>• 03-naming 표의 Status(상태) 칸 |
+| 예정 | 아직 없지만 컴포넌트를 만들면서 추가할 것 | 만들지 않는다 | • 01-vocabulary 표의 Status(상태) 칸<br>• 02-variable-structure 표의 Status(상태) 칸<br>• 03-naming 표의 Status(상태) 칸 |
+| 쓰지 않음 | 같은 뜻의 다른 단어가 있어 쓰지 않기로 한 말 (01-vocabulary › Not used) | 대신 쓰는 말을 쓴다 | • 01-vocabulary › Not used 표의 Status(상태) 칸 |
 
 ## 01-vocabulary · Vocabulary (단어 사전)
 
@@ -310,18 +312,18 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 
 ### 02. Collections (컬렉션)
 
-컬렉션 = 변수를 담는 큰 서랍.
+컬렉션 = 변수를 담는 큰 서랍. 이름 예시는 03-naming › Formula에 있다.
 
-| 이름 | 뜻 | 예시 |
-|---|---|---|
-| primitive | 실제 값(색 코드·숫자) 창고. Scope를 모두 꺼서 선택 목록에서 숨긴다. | • color/primary/50<br>• spacing/16 |
-| semantic | 모드가 없어 바뀌지 않는 용도 값. primitive를 가리킨다(alias, 에일리어스). theme · responsive도 용도 이름이지만, 값이 테마·화면 크기에 따라 바뀐다는 점이 다르다. | • spacing/gap/s<br>• radius/m |
-| theme | 테마(밝기·고대비)에 따라 바뀌는 값. 주로 색과 그림자(예정). | • color/bg/base/default |
-| responsive | 화면 크기에 따라 바뀌는 값. 그리드, 글자(typo 전부), 구역 간격. | • grid/columns<br>• typo/heading-1/size |
+| 이름 | 뜻 |
+|---|---|
+| primitive | 실제 값(색 코드·숫자) 창고. Scope를 모두 꺼서 선택 목록에서 숨긴다. |
+| semantic | 모드가 없어 바뀌지 않는 용도 값. primitive를 가리킨다(alias, 에일리어스). theme · responsive도 용도 이름이지만, 값이 테마·화면 크기에 따라 바뀐다는 점이 다르다. |
+| theme | 테마(밝기·고대비)에 따라 바뀌는 값. 주로 색과 그림자(예정). |
+| responsive | 화면 크기에 따라 바뀌는 값. 그리드, 글자(typo 전부), 구역 간격. |
 
 ### 03. Modes (모드)
 
-모드 = 같은 변수 이름에 상황별로 다른 값을 넣는 칸. 모드를 지정하지 않으면 각 컬렉션의 첫 번째 모드(기본 모드)를 쓴다.
+모드 = 같은 변수 이름에 상황별로 다른 값을 넣는 칸. 모드를 지정하지 않으면 각 컬렉션의 첫 번째 모드(기본 모드)를 쓴다. responsive 모드의 1280·768·360·1920은 화면을 그리는 기준 너비이고, 화면이 바뀌는 구간(breakpoint 범위)은 아니다. 구간은 미정이다.
 
 | 컬렉션 | 모드 | 뜻 | 적용 방법 |
 |---|---|---|---|
@@ -379,7 +381,18 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | responsive | spacing | • GAP (간격 · 여백) | 확정 |
 | responsive | typo | • family → FONT_FAMILY<br>• size → FONT_SIZE<br>• weight → FONT_WEIGHT<br>• line-height → LINE_HEIGHT<br>• letter-spacing → LETTER_SPACING | 확정 |
 
-### 06. Rules (규칙)
+### 06. Variable types (변수 타입)
+
+변수를 만들 때 값의 종류에 맞는 타입을 고른다. 변수 하나에는 타입 하나만 쓰고, 에일리어스로 가리키는 변수와 타입이 같아야 한다.
+
+| 값 종류 | 피그마 타입 | 쓰는 그룹 | 상태 |
+|---|---|---|---|
+| 색 | COLOR | • color | 확정 |
+| 숫자 | FLOAT | • width<br>• columns<br>• spacing<br>• radius<br>• border-width<br>• typo의 size<br>• typo의 weight<br>• typo의 line-height<br>• typo의 letter-spacing | 확정 |
+| 글자 | STRING | • typo의 family | 확정 |
+| 참·거짓 | BOOLEAN | - (지금은 쓸 곳 없음) | 제안 |
+
+### 07. Rules (규칙)
 
 | 번호 | 규칙 | 상태 |
 |---|---|---|
@@ -399,7 +412,7 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 
 ### 01. Formula (이름 공식)
 
-/ 로 자리를 나눈다. 컬렉션별로 묶고(primitive → semantic → theme → responsive), 컬렉션 안에서는 01-vocabulary 카테고리 순서(Layout → Color → Typography → Style)로 적는다. '(없어도 됨)'은 필요할 때만 붙이는 자리.
+/ 로 자리를 나눈다. 컬렉션별로 묶고(primitive → semantic → theme → responsive), 컬렉션 안에서는 01-vocabulary 카테고리 순서(Layout → Color → Typography → Style)로 적는다. '(없어도 됨)'은 필요할 때만 붙이는 자리. 역할을 비워도 되는 이유: 기본 글자·테두리(color/text/default)처럼 대상만으로 뜻이 충분할 때 역할을 붙이면 뜻은 같고 이름만 길어지기 때문이다.
 
 | 컬렉션 | 그룹 | 공식 | 예시 |
 |---|---|---|---|
@@ -432,13 +445,13 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | 7 | primitive 숫자는 이름 = 실제 값 (KRDS의 순번 number/8=16 방식은 쓰지 않음) | • spacing/16 = 16 | 확정 |
 | 8 | semantic 이름은 값이 아니라 역할로 짓는다 | • color/bg/brand/default (O)<br>• color/bg/blue/default (X) | 확정 |
 | 9 | 크기 단계는 2xs·xs·s·m·l·xl·2xl로 통일한다 (radius도 s·m·l) | • radius/s<br>• radius/m | 확정 |
-| 10 | 상태는 이름 맨 끝. 상태가 하나뿐이어도 default를 붙여, 마지막 자리는 항상 상태 단어로 둔다. 기본 강도(default)는 이름에 쓰지 않는다(생략). 상태 단어는 7개(default · hover · pressed · focus · disabled · read-only · selected)와 링크 전용 visited(예정) | • color/bg/brand/default<br>• color/text/on-brand/default<br>• color/border/subtle/default | 확정 |
+| 10 | 상태는 이름 맨 끝. 상태가 하나뿐이어도 default를 붙여, 마지막 자리는 항상 상태 단어로 둔다. theme 색 이름에서는 기본 강도(default)를 쓰지 않는다(생략). semantic border-width는 13번을 따른다. 상태 단어는 7개(default · hover · pressed · focus · disabled · read-only · selected)와 링크 전용 visited(예정). 마지막 자리를 늘 상태로 읽게 하고, 나중에 hover 같은 상태를 더해도 기존 이름이 바뀌지 않게 하려는 것이다 | • color/bg/brand/default<br>• color/text/on-brand/default<br>• color/border/subtle/default | 확정 |
 | 11 | 상태가 겹치면 {선택 상태}-{잠금 상태}, selected를 앞에. 필요한 조합만 만든다 | • selected-disabled<br>• selected-read-only | 확정 |
 | 12 | 오류·위험은 danger 하나로 쓴다 (KRDS) | • color/text/status/danger/default | 확정 |
 | 13 | semantic border-width는 강도(default · strong) 또는 상태(focus) 단어를 쓴다 | • border-width/strong<br>• border-width/focus | 확정 |
 | 14 | semantic 이름은 공통 역할로 짓는다. 부품 이름(button 등)은 넣지 않는다. 컴포넌트 전용 토큰은 공통 역할 변수를 바꾸면 다른 부품까지 함께 바뀌어 안 되는 경우에만, 사람에게 확인한 뒤 추가한다 (업무 순서 5-2) | • color/bg/brand/default (O)<br>• color/button-bg/default (X) | 확정 |
 | 15 | '무엇과 무엇 사이' 간격 이름(KRDS gap-layout, h1-h2)은 v0.1에서 도입하지 않는다. 필요하면 나중에 추가한다 | • spacing/between/h1-h2 | 확정 |
-| 16 | 글자 중요도는 sub(2순위) · muted(3순위)로 쓴다. secondary는 보조색(primitive)에만 쓴다 | • color/text/sub/default<br>• color/text/muted/default | 확정 |
+| 16 | 글자 중요도는 sub(2순위) · muted(3순위)로 쓴다. secondary는 보조색(primitive)에만 쓴다. 같은 단어를 두 뜻으로 쓰면 AI가 보조색과 글자 중요도를 섞어 쓰기 때문이다 | • color/text/sub/default<br>• color/text/muted/default | 확정 |
 | 17 | disabled-strong은 쓰지 않고 disabled 하나로 쓴다. 상태와 강도를 한 단어에 섞지 않는다 | • color/bg/base/disabled | 확정 |
 | 18 | 글꼴은 typo/family/sans로 쓴다. base는 색 역할에만 쓴다 | • typo/family/sans | 확정 |
 
@@ -500,26 +513,28 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 
 ### 03-2. Role (역할)
 
-| 단어 | 언제 | 예시 |
-|---|---|---|
-| base | 기본 바탕: 페이지·카드 바탕, 일반 입력창, 목록 행 | • color/bg/base/default |
-| brand | 가장 중요한 행동 하나(주요 버튼, 링크). 한 화면에 남발하지 않는다 | • color/bg/brand/default |
-| brand-subtle | 보조 강조: 선택된 항목 배경, 태그·배지 바탕 | • color/bg/brand-subtle/default |
-| neutral | 덜 중요한 요소: 보조 버튼, 기본 배지 | • color/bg/neutral/default |
-| status | 결과 알림 (04-usage › Status). 색만으로 뜻을 전하지 않고 아이콘·글자를 함께 쓴다 | • color/text/status/danger/default |
-| inverse | 밝은 화면 위 어두운 면: 툴팁, 토스트, 어두운 배너 | • color/bg/inverse/default<br>• color/text/inverse/default |
-| on-brand | brand 배경 위의 글자·아이콘 (주요 버튼 글자) | • color/text/on-brand/default |
-| • sub<br>• muted | 글자 중요도 2·3순위: 보조 설명, 힌트, 날짜 | • color/text/sub/default<br>• color/text/muted/default |
+단어마다 쓰인 이름 예시는 01-vocabulary에 있다.
+
+| 단어 | 언제 |
+|---|---|
+| base | 기본 바탕: 페이지·카드 바탕, 일반 입력창, 목록 행 |
+| brand | 가장 중요한 행동 하나(주요 버튼, 링크). 한 화면에 남발하지 않는다 |
+| brand-subtle | 보조 강조: 선택된 항목 배경, 태그·배지 바탕 |
+| neutral | 덜 중요한 요소: 보조 버튼, 기본 배지 |
+| status | 결과 알림 (04-usage › Status). 색만으로 뜻을 전하지 않고 아이콘·글자를 함께 쓴다 |
+| inverse | 밝은 화면 위 어두운 면: 툴팁, 토스트, 어두운 배너 |
+| on-brand | brand 배경 위의 글자·아이콘 (주요 버튼 글자) |
+| • sub<br>• muted | 글자 중요도 2·3순위: 보조 설명, 힌트, 날짜 |
 
 ### 03-3. Intensity (강도)
 
-기본 강도는 이름에 쓰지 않는다(생략). 필요할 때만 subtle·strong.
+기본 강도는 이름에 쓰지 않는다(생략). 필요할 때만 subtle·strong. 단어마다 쓰인 이름 예시는 01-vocabulary에 있다.
 
-| 단어 | 언제 | 예시 |
-|---|---|---|
-| subtle | 겨우 구분될 정도: 배경 구분, 옅은 테두리, 표의 줄 구분 | • color/border/subtle/default |
-| default | 대부분의 경우. 이름에는 쓰지 않고 강도 자리를 비운다 | • color/border/default (강도 자리를 비운 이름) |
-| strong | 눈에 띄어야 할 때: 강조 테두리, 선택 표시 | • color/border/strong/default |
+| 단어 | 언제 |
+|---|---|
+| subtle | 겨우 구분될 정도: 배경 구분, 옅은 테두리, 표의 줄 구분 |
+| default | 대부분의 경우. 이름에는 쓰지 않고 강도 자리를 비운다 |
+| strong | 눈에 띄어야 할 때: 강조 테두리, 선택 표시 |
 
 ### 03-4. State (상태)
 
@@ -527,17 +542,17 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 
 #### Interaction (조작 상태)
 
-사용자가 건드려서 바뀌는 모습. 이름 맨 끝에 붙인다.
+사용자가 건드려서 바뀌는 모습. 이름 맨 끝에 붙인다. 단어마다 쓰인 이름 예시는 01-vocabulary에 있다.
 
-| 단어 | 언제 | 예시 |
-|---|---|---|
-| default | 모든 요소의 기본값 | • color/bg/brand/default |
-| hover | PC 전용. 모바일(터치)에는 없음 | • color/bg/brand/hover |
-| pressed | 버튼·카드처럼 누를 수 있는 것. 누르는 동안만 보임 | • color/bg/brand/pressed |
-| focus | 접근성 필수. 포커스 링(color/border/focus + border-width/focus) | • color/border/focus |
-| disabled | 흐리게 보이고 클릭·포커스 안 됨. 명암비 기준 예외 | • color/text/disabled |
-| read-only | 값은 또렷하게 보이고 선택·복사·포커스는 됨. 수정만 안 됨 (가입한 아이디, 자동 입력 주소) | • color/bg/base/read-only |
-| selected | 탭, 메뉴, 목록 행, 체크박스, 라디오, 토글 | • color/bg/base/selected |
+| 단어 | 언제 |
+|---|---|
+| default | 모든 요소의 기본값 |
+| hover | PC 전용. 모바일(터치)에는 없음 |
+| pressed | 버튼·카드처럼 누를 수 있는 것. 누르는 동안만 보임 |
+| focus | 접근성 필수. 포커스 링(color/border/focus + border-width/focus) |
+| disabled | 흐리게 보이고 클릭·포커스 안 됨. 명암비 기준 예외 |
+| read-only | 값은 또렷하게 보이고 선택·복사·포커스는 됨. 수정만 안 됨 (가입한 아이디, 자동 입력 주소) |
+| selected | 탭, 메뉴, 목록 행, 체크박스, 라디오, 토글 |
 
 #### Combined state (겹친 상태)
 
@@ -552,24 +567,24 @@ disabled = 지금 쓸 수 없음(흐림) / read-only = 값은 유효하지만 �
 
 #### Status (결과 · 알림 상태)
 
-시스템이 결과를 알려 주는 색. 역할 status 아래에 쓴다. 입력창 오류도 여기에 해당.
+시스템이 결과를 알려 주는 색. 역할 status 아래에 쓴다. 입력창 오류도 여기에 해당. 단어마다 쓰인 이름 예시는 01-vocabulary에 있다.
 
-| 단어 | 언제 | 예시 |
-|---|---|---|
-| danger | 입력 오류, 실패, 삭제처럼 되돌릴 수 없는 행동 | • color/text/status/danger/default |
-| warning | 확인이 필요한 상황, 곧 문제가 될 수 있는 상태 | • color/bg/status/warning/default |
-| success | 저장·제출 완료, 정상 처리 | • color/text/status/success/default |
-| info | 중립적인 알림, 도움말 | • color/bg/status/info/default |
+| 단어 | 언제 |
+|---|---|
+| danger | 입력 오류, 실패, 삭제처럼 되돌릴 수 없는 행동 |
+| warning | 확인이 필요한 상황, 곧 문제가 될 수 있는 상태 |
+| success | 저장·제출 완료, 정상 처리 |
+| info | 중립적인 알림, 도움말 |
 
 #### Process (진행 상태)
 
-예정. 전용 색을 만들지 않고 neutral·info 색과 컴포넌트(스피너·스켈레톤·빈 화면)로 표현한다.
+예정. 전용 색을 만들지 않고 neutral·info 색과 컴포넌트(스피너·스켈레톤·빈 화면)로 표현한다. 단어마다 쓰인 이름 예시는 01-vocabulary에 있다.
 
-| 단어 | 언제 | 예시 |
-|---|---|---|
-| pending | 요청은 보냈고 결과를 기다리는 동안 | - |
-| loading | 데이터를 가져오는 동안. 스피너·스켈레톤 | - |
-| empty | 목록·검색 결과가 비었을 때 빈 화면 안내 | - |
+| 단어 | 언제 |
+|---|---|
+| pending | 요청은 보냈고 결과를 기다리는 동안 |
+| loading | 데이터를 가져오는 동안. 스피너·스켈레톤 |
+| empty | 목록·검색 결과가 비었을 때 빈 화면 안내 |
 
 ### 04. Typography (글자)
 
@@ -589,6 +604,69 @@ disabled = 지금 쓸 수 없음(흐림) / read-only = 값은 유효하지만 �
 | 입력창 읽기 전용 | • color/bg/base/read-only<br>• color/text/default (흐리게 하지 않음) |
 | 입력창 오류 | • color/border/status/danger/default<br>• border-width/strong<br>• 아래 메시지 color/text/status/danger/default |
 | 카드 | • color/bg/base/default<br>• color/border/subtle/default<br>• radius/l<br>• spacing/padding/l |
+
+## 05-ai-operation · AI Operation (AI 작업 절차)
+
+AI가 변수를 만들고, 화면에 연결하고, 고치고, 검증하는 순서. 새 규칙을 정하지 않고, 앞 문서의 확정 규칙을 실행 순서로 정리한다.
+
+### 01. Create (만들기)
+
+| 단계 | 할 일 | 상태 |
+|---|---|---|
+| 1 | 요청에서 목적, 쓰일 화면 요소, 값이 바뀌는 이유를 찾는다 | 제안 |
+| 2 | 같은 뜻의 변수가 이미 있는지 이름과 설명 칸으로 찾는다. 있으면 새로 만들지 않는다 | 제안 |
+| 3 | 필요한 단어와 규칙이 모두 확정인지 확인한다 | 제안 |
+| 4 | 컬렉션을 고른다 (02-variable-structure › Rules). 이유가 둘 이상이면 멈추고 묻는다 | 제안 |
+| 5 | 타입을 고른다 (02-variable-structure › Variable types) | 제안 |
+| 6 | 이름 공식과 사전 단어로 이름을 짓고, 같은 이름이 없는지 확인한다 | 제안 |
+| 7 | 가리킬 primitive가 있는지, 타입이 같은지 확인한다 | 제안 |
+| 8 | Scope와 설명 칸을 정한다 (02-variable-structure › Scope, 03-naming › Description) | 제안 |
+| 9 | 만들 내용을 요약해 보여 주고, 승인받은 뒤 만든다 | 제안 |
+| 10 | 05-ai-operation › Validation으로 검증한다 | 제안 |
+
+### 02. Connect (연결하기)
+
+| 단계 | 할 일 | 상태 |
+|---|---|---|
+| 1 | 연결할 속성(채우기, 글자 색, 간격 등)을 확인한다 | 제안 |
+| 2 | primitive가 아닌 semantic · theme · responsive에서 후보를 찾는다 | 제안 |
+| 3 | 설명 칸과 04-usage의 기준이 화면 상황에 맞는지 확인한다 | 제안 |
+| 4 | 속성과 Scope가 맞는지, 프레임의 theme · responsive 모드가 맞는지 확인한다 | 제안 |
+| 5 | 바꿀 연결을 보여 주고, 승인받은 뒤 연결한다 | 제안 |
+
+### 03. Update (고치기·지우기)
+
+| 번호 | 규칙 | 상태 |
+|---|---|---|
+| 1 | 고치기 전에 그 변수를 쓰는 레이어 · 컴포넌트 · 변수를 확인한다 | 제안 |
+| 2 | 이름을 바꿀 때는 새 이름과 다시 연결할 계획을 먼저 보여 준다 | 제안 |
+| 3 | 컬렉션을 옮길 때는 새로 만들고 다시 연결한다 (02-variable-structure › Rules 6) | 제안 |
+| 4 | 쓰는 곳이 남아 있거나 확인할 수 없으면 지우지 않고 묻는다 | 제안 |
+
+### 04. Exceptions (예외 처리)
+
+아래 경우에는 스스로 만들지 않고 멈춘다.
+
+| 경우 | AI 행동 | 상태 |
+|---|---|---|
+| 사전에 없는 단어가 필요함 | 단어 추가를 제안하고 승인을 기다린다 | 제안 |
+| 확정 규칙끼리 부딪힘 | 부딪히는 위치와 대안을 보여 주고 멈춘다 | 제안 |
+| 제안 · 미정 · 예정 규칙이 필요함 | 상태를 알리고 결정을 요청한다 | 제안 |
+| 컬렉션을 하나로 정할 수 없음 | 바뀌는 이유를 설명하고 묻는다 | 제안 |
+| 같은 뜻의 변수가 여럿 있음 | 후보와 쓰는 곳을 보여 주고 고르게 한다 | 제안 |
+| 가리킬 변수가 없거나 타입이 다름 | 만들기 · 연결을 멈춘다 | 제안 |
+
+### 05. Validation (검증 목록)
+
+만들기 · 고치기 · 연결이 끝나면 확인한다. 결과는 통과 · 실패 · 확인 필요로 보고하고, 실패나 확인 필요가 남으면 완료로 쓰지 않는다.
+
+| 묶음 | 확인할 것 | 상태 |
+|---|---|---|
+| 이름 | • 모든 단어가 사전에 있는가<br>• 이름 공식의 순서와 맞는가<br>• 소문자 · - · _ 표기가 맞는가<br>• 같은 이름이나 같은 뜻의 변수가 없는가 | 제안 |
+| 구조 | • 컬렉션을 고른 이유가 값이 바뀌는 이유와 맞는가<br>• 타입이 값의 종류와 맞는가<br>• Scope가 표와 같은가<br>• primitive를 화면에 직접 연결하지 않았는가 | 제안 |
+| 값 | • 가리키는 변수가 있고 타입이 같은가<br>• 모든 모드에 값이 있는가 | 제안 |
+| 쓰임 | • 설명 칸과 화면 쓰임이 맞는가<br>• 색만으로 상태를 전하지 않는가 | 제안 |
+| 보고 | • 만들기 · 고치기 · 지우기 전에 승인받았는가<br>• 미정 · 예정을 확정처럼 쓰지 않았는가 | 제안 |
 
 ## changelog · Changelog (변경 기록)
 

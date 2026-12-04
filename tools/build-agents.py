@@ -15,6 +15,7 @@ else:
     L.append("- **쓰지 않음** 단어는 이름에 쓰지 않고 '대신 쓰는 말'을 쓴다.")
     L.append("- 규칙이 서로 부딪히면 `doc-guide.md › Sort order`를 따른다.")
     L.append("- 다른 문서를 가리킬 때는 `문서 id › 섹션 이름`으로 쓴다 (예: `03-usage › Status`). 문서 id는 각 문서 제목 앞에 있다.")
+    L.append("- 변수를 만들거나 연결하거나 고칠 때는 `05-ai-operation`의 순서를 따른다 (지금은 제안 상태이므로, 따르되 막히면 사람에게 확인한다).")
     L.append(f"- 키트 문서(Token Docs 등)를 고칠 때는 `doc-guide.md`를 따른다.")
 L.append(f"- 문서 상태: {m['state']} · 날짜: {m['date']} · 피그마 파일: https://www.figma.com/design/{m['figma']['fileKey']}\n")
 def cell(v):
