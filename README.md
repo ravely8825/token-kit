@@ -1,0 +1,28 @@
+# token-kit
+
+뚜루 Token Kit(00 UI Kit)의 토큰 규칙서(Token Docs)를 보관하는 저장소입니다.
+사람과 AI가 같은 규칙으로 피그마 변수(토큰)를 만들고, 이름 짓고, 화면에 연결하도록 합니다.
+
+## 파일
+
+| 파일 | 내용 | 누가 보나 |
+|---|---|---|
+| `docs.json` | 문서 원본. 내용은 여기서만 고친다 | 사람 · AI |
+| `AGENTS.md` | AI용 규칙 문서. `docs.json`에서 자동으로 만든다 | AI |
+| `index.html` | 문서 화면(아티팩트). `docs.json`을 읽어 A4 장으로 그린다 | 사람 |
+| `tools/build-agents.py` | `AGENTS.md`를 다시 만드는 도구 | Claude |
+
+## 고치는 순서
+
+1. Claude에게 "token-kit 저장소의 docs.json 업데이트하자"라고 말한다.
+2. Claude가 아티팩트(Token Docs)에 띄우고, 함께 보며 고친다.
+3. 확정되면 Claude가 `AGENTS.md`를 다시 만들고, 승인 후 저장소에 저장한다.
+
+## 다른 AI에게 시킬 때
+
+"작업 전에 token-kit 저장소의 AGENTS.md를 읽고, 그 규칙대로 작업해"라고 지시한다.
+
+## 관련 링크
+
+- 피그마: 00 UI Kit v0.1 https://www.figma.com/design/WzizonLf0iiRRbBYNOVk8n
+- 아티팩트: Token Docs https://claude.ai/artifact/BL36JJZumdtovKWcAiET83
