@@ -640,9 +640,9 @@
       [
        "길이",
        "height",
-       "세로 길이. primitive는 값(height/40), semantic은 단계(height/m). 버튼·입력창 높이",
+       "세로 길이. primitive는 값(height/40), responsive는 단계(height/m). 버튼·입력창 높이. 태블릿·모바일에서 한 단계 커진다",
        "• height/40\n• height/m",
-       "예정"
+       "확정"
       ]
      ]
     },
@@ -737,9 +737,9 @@
       [
        "대상",
        "icon",
-       "아이콘 색",
+       "아이콘 색. 지금은 검정 하나(color/icon/default)",
        "• color/icon/default",
-       "예정"
+       "확정"
       ],
       [
        "역할",
@@ -931,9 +931,9 @@
       [
        "효과",
        "shadow",
-       "그림자",
+       "그림자. 지금은 효과 스타일(shadow/s·m·l, 검정)만 있고 변수는 예정",
        "• shadow/m",
-       "예정"
+       "확정"
       ],
       [
        "효과",
@@ -958,9 +958,9 @@
       [
        "크기",
        "2xs",
-       "가장 작게",
-       "• spacing/gap/2xs",
-       "확정"
+       "가장 작게. 지금 쓰는 변수 없음(간격 2는 8·4배수 규칙으로 지움)",
+       "-",
+       "예정"
       ],
       [
        "크기",
@@ -1568,7 +1568,7 @@
        ],
        [
         "responsive",
-        "화면 크기에 따라 바뀌는 값. 그리드, 글자(typo 전부), 구역 간격."
+        "화면 크기에 따라 바뀌는 값. 그리드, 글자(typo 전부), 구역 간격, 요소 높이(height)."
        ]
       ]
      }
@@ -1663,15 +1663,15 @@
        ],
        [
         "primitive",
-        "height (예정)",
+        "height",
         "",
-        "• 32\n• 40\n• 48"
+        "• 32\n• 40\n• 48\n• 56"
        ],
        [
         "primitive",
         "spacing",
         "",
-        "• 2\n• 4\n• 8 … 80"
+        "• 4\n• 8\n• 12 … 80"
        ],
        [
         "primitive",
@@ -1723,12 +1723,6 @@
        ],
        [
         "semantic",
-        "height (예정)",
-        "",
-        "• s\n• m\n• l"
-       ],
-       [
-        "semantic",
         "spacing",
         "• gap\n• padding",
         "• 2xs … xl"
@@ -1760,7 +1754,7 @@
        [
         "theme",
         "color",
-        "• bg\n• surface (예정)\n• text\n• icon (예정)\n• border",
+        "• bg\n• surface (예정)\n• text\n• icon\n• border",
         "• color/bg/brand/hover\n• color/text/default\n• color/border/focus"
        ],
        [
@@ -1785,6 +1779,12 @@
         "responsive",
         "spacing",
         "• section",
+        "• s\n• m\n• l"
+       ],
+       [
+        "responsive",
+        "height",
+        "",
         "• s\n• m\n• l"
        ],
        [
@@ -1870,6 +1870,12 @@
         "확정"
        ],
        [
+        "theme",
+        "color/icon",
+        "• SHAPE_FILL (도형 채우기)\n• STROKE_COLOR (선 색)",
+        "확정"
+       ],
+       [
         "responsive",
         "grid",
         "• GAP (gutter · margin)\n• WIDTH_HEIGHT (content-width)",
@@ -1879,6 +1885,12 @@
         "responsive",
         "spacing",
         "• GAP (간격 · 여백)",
+        "확정"
+       ],
+       [
+        "responsive",
+        "height",
+        "• WIDTH_HEIGHT (너비 · 높이)",
         "확정"
        ],
        [
@@ -2005,6 +2017,16 @@
         "9",
         "그림자(shadow)는 다크 모드에서 값이 달라지므로 theme에 둔다 (예정)",
         "확정"
+       ],
+       [
+        "10",
+        "크기·간격·높이·둥글기·줄 높이 값은 8의 배수로 정하고, 안 되면 4의 배수로 정한다. 글자 크기와 테두리 두께는 예외. 화면 크기가 달라도 리듬이 맞게 하려는 것이다",
+        "확정"
+       ],
+       [
+        "11",
+        "버튼·입력창 높이(height)는 responsive에 둔다. 손가락으로 누르기 쉽게 태블릿·모바일에서 한 단계 커진다",
+        "확정"
        ]
       ]
      }
@@ -2055,6 +2077,12 @@
         "columns",
         "columns / 값",
         "• columns/12"
+       ],
+       [
+        "primitive",
+        "height",
+        "height / 값",
+        "• height/40"
        ],
        [
         "primitive",
@@ -2127,6 +2155,12 @@
         "spacing",
         "spacing / 종류 / 단계(없어도 됨)",
         "• spacing/page\n• spacing/section/m"
+       ],
+       [
+        "responsive",
+        "height",
+        "height / 단계",
+        "• height/m"
        ],
        [
         "responsive",
@@ -2320,7 +2354,7 @@
         "효과 스타일",
         "shadow / 단계",
         "• shadow/m",
-        "예정"
+        "확정"
        ]
       ]
      }
@@ -3089,6 +3123,12 @@
         "2026-12-03",
         "처음 작성",
         "-"
+       ],
+       [
+        "v0.1",
+        "2026-12-05",
+        "• 8·4배수 규칙 추가(02 Rules 10). 간격 2와 spacing/gap/2xs 삭제, 줄 높이를 4의 배수로 바꿈\n• height를 responsive로 확정(02 Rules 11)\n• icon(color/icon/default)·read-only·효과 스타일 shadow 확정\n• 명암비 4.5:1 미달 색 수정: 라이트 상태 글자 4종을 60 단계로, 다크 주요 버튼 바탕을 primary 50으로. warning/60 새로 추가",
+        "파운데이션·컴포넌트 1차 구축, 명암비 검토(GPT)"
        ]
       ]
      }

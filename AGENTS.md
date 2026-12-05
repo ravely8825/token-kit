@@ -128,7 +128,7 @@ Token Docs가 왜 필요하고, 무엇이고, 무엇을 다루고, 어떻게 읽
 | 간격 | gap | 요소와 요소 사이 간격 | • spacing/gap/m | 확정 |
 | 간격 | padding | 안쪽 여백 | • spacing/padding/m | 확정 |
 | 길이 | width | 가로 길이 값 (primitive 값 묶음). 화면 기준 너비와 내용 최대 너비 | • width/1280 | 확정 |
-| 길이 | height | 세로 길이. primitive는 값(height/40), semantic은 단계(height/m). 버튼·입력창 높이 | • height/40<br>• height/m | 예정 |
+| 길이 | height | 세로 길이. primitive는 값(height/40), responsive는 단계(height/m). 버튼·입력창 높이. 태블릿·모바일에서 한 단계 커진다 | • height/40<br>• height/m | 확정 |
 
 ### 03. Color (색)
 
@@ -148,7 +148,7 @@ Token Docs가 왜 필요하고, 무엇이고, 무엇을 다루고, 어떻게 읽
 | 대상 | text | 글자 색. 글자 모양(크기·굵기)은 typo | • color/text/default | 확정 |
 | 대상 | border | 테두리 색. 두께는 border-width | • color/border/default | 확정 |
 | 대상 | surface | 바탕 위에 올라온 면 (카드·모달) | • color/surface/default | 예정 |
-| 대상 | icon | 아이콘 색 | • color/icon/default | 예정 |
+| 대상 | icon | 아이콘 색. 지금은 검정 하나(color/icon/default) | • color/icon/default | 확정 |
 | 역할 | base | 기본 바탕 (흰색 계열) | • color/bg/base/default | 확정 |
 | 역할 | brand | 브랜드 대표 (primary를 가리킴) | • color/bg/brand/default | 확정 |
 | 역할 | brand-subtle | 옅은 브랜드 색 | • color/bg/brand-subtle/default | 확정 |
@@ -188,7 +188,7 @@ Token Docs가 왜 필요하고, 무엇이고, 무엇을 다루고, 어떻게 읽
 | 모서리 | radius | 모서리 둥글기 | • radius/m | 확정 |
 | 테두리 | border | 테두리. 색은 color/border/…, 두께는 border-width/… | • color/border/default<br>• border-width/default | 확정 |
 | 두께 | border-width | 테두리 두께 | • border-width/default | 확정 |
-| 효과 | shadow | 그림자 | • shadow/m | 예정 |
+| 효과 | shadow | 그림자. 지금은 효과 스타일(shadow/s·m·l, 검정)만 있고 변수는 예정 | • shadow/m | 확정 |
 | 효과 | opacity | 투명도 | • opacity/50 | 예정 |
 | 쌓임 | z-index | 겹치는 순서 (위에 올라오는 순서) | • z-index/modal | 예정 |
 
@@ -198,7 +198,7 @@ Token Docs가 왜 필요하고, 무엇이고, 무엇을 다루고, 어떻게 읽
 
 | 묶음 | 단어 | 뜻 | 예시 | 상태 |
 |---|---|---|---|---|
-| 크기 | 2xs | 가장 작게 | • spacing/gap/2xs | 확정 |
+| 크기 | 2xs | 가장 작게. 지금 쓰는 변수 없음(간격 2는 8·4배수 규칙으로 지움) | - | 예정 |
 | 크기 | xs | 아주 작게 | • spacing/gap/xs | 확정 |
 | 크기 | s | 작게 | • spacing/gap/s<br>• radius/s | 확정 |
 | 크기 | m | 보통 | • spacing/gap/m<br>• radius/m | 확정 |
@@ -319,7 +319,7 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | primitive | 실제 값(색 코드·숫자) 창고. Scope를 모두 꺼서 선택 목록에서 숨긴다. |
 | semantic | 모드가 없어 바뀌지 않는 용도 값. primitive를 가리킨다(alias, 에일리어스). theme · responsive도 용도 이름이지만, 값이 테마·화면 크기에 따라 바뀐다는 점이 다르다. |
 | theme | 테마(밝기·고대비)에 따라 바뀌는 값. 주로 색과 그림자(예정). |
-| responsive | 화면 크기에 따라 바뀌는 값. 그리드, 글자(typo 전부), 구역 간격. |
+| responsive | 화면 크기에 따라 바뀌는 값. 그리드, 글자(typo 전부), 구역 간격, 요소 높이(height). |
 
 ### 03. Modes (모드)
 
@@ -340,8 +340,8 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 |---|---|---|---|
 | primitive | width |  | • 360<br>• 768<br>• 1280<br>• 1440<br>• 1920 |
 | primitive | columns |  | • 4<br>• 8<br>• 12 |
-| primitive | height (예정) |  | • 32<br>• 40<br>• 48 |
-| primitive | spacing |  | • 2<br>• 4<br>• 8 … 80 |
+| primitive | height |  | • 32<br>• 40<br>• 48<br>• 56 |
+| primitive | spacing |  | • 4<br>• 8<br>• 12 … 80 |
 | primitive | color | • primary<br>• secondary<br>• gray<br>• danger<br>• warning<br>• success<br>• info | • 0 … 100 (단계) |
 | primitive | typo | • family<br>• size<br>• weight<br>• line-height<br>• letter-spacing | • pretendard<br>• 16<br>• 700 |
 | primitive | radius |  | • 0<br>• 4<br>• 8<br>• 12<br>• full |
@@ -350,17 +350,17 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | primitive | opacity (예정) |  | • 40<br>• 60 |
 | primitive | motion (예정) | • duration<br>• easing | • 150<br>• 300<br>• ease-out |
 | semantic | breakpoint |  | • mobile<br>• tablet<br>• pc<br>• wide |
-| semantic | height (예정) |  | • s<br>• m<br>• l |
 | semantic | spacing | • gap<br>• padding | • 2xs … xl |
 | semantic | radius |  | • s<br>• m<br>• l<br>• full |
 | semantic | border-width |  | • default<br>• strong<br>• focus |
 | semantic | z-index (예정) |  | • dropdown<br>• modal<br>• toast |
 | semantic | motion (예정) | • duration<br>• easing | • fast<br>• m<br>• slow<br>• default |
-| theme | color | • bg<br>• surface (예정)<br>• text<br>• icon (예정)<br>• border | • color/bg/brand/hover<br>• color/text/default<br>• color/border/focus |
+| theme | color | • bg<br>• surface (예정)<br>• text<br>• icon<br>• border | • color/bg/brand/hover<br>• color/text/default<br>• color/border/focus |
 | theme | shadow (예정) |  | • s<br>• m<br>• l |
 | responsive | grid |  | • columns<br>• gutter<br>• margin<br>• content-width |
 | responsive | spacing |  | • page |
 | responsive | spacing | • section | • s<br>• m<br>• l |
+| responsive | height |  | • s<br>• m<br>• l |
 | responsive | typo | • family<br>• display (예정)<br>• heading-1<br>• heading-2<br>• heading-3<br>• title<br>• body-l<br>• body-m<br>• body-s<br>• label (예정)<br>• caption | • size<br>• weight<br>• line-height<br>• letter-spacing |
 
 ### 05. Scope (연결 범위)
@@ -377,8 +377,10 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | theme | color/bg | • FRAME_FILL (프레임 채우기)<br>• SHAPE_FILL (도형 채우기) | 확정 |
 | theme | color/text | • TEXT_FILL (글자 채우기) | 확정 |
 | theme | color/border | • STROKE_COLOR (선 색) | 확정 |
+| theme | color/icon | • SHAPE_FILL (도형 채우기)<br>• STROKE_COLOR (선 색) | 확정 |
 | responsive | grid | • GAP (gutter · margin)<br>• WIDTH_HEIGHT (content-width) | 확정 |
 | responsive | spacing | • GAP (간격 · 여백) | 확정 |
+| responsive | height | • WIDTH_HEIGHT (너비 · 높이) | 확정 |
 | responsive | typo | • family → FONT_FAMILY<br>• size → FONT_SIZE<br>• weight → FONT_WEIGHT<br>• line-height → LINE_HEIGHT<br>• letter-spacing → LETTER_SPACING | 확정 |
 
 ### 06. Variable types (변수 타입)
@@ -405,6 +407,8 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | 7 | 테마 컬렉션 이름은 theme. KRDS의 mode는 피그마 기능 이름(모드)과 겹쳐 쓰지 않는다. | 확정 |
 | 8 | 고대비(high-contrast) 테두리 두께는 v0.1에서 semantic(border-width)에 둔다. 고대비 모드를 도입할 때 theme으로 옮긴다 (KRDS 방식) | 확정 |
 | 9 | 그림자(shadow)는 다크 모드에서 값이 달라지므로 theme에 둔다 (예정) | 확정 |
+| 10 | 크기·간격·높이·둥글기·줄 높이 값은 8의 배수로 정하고, 안 되면 4의 배수로 정한다. 글자 크기와 테두리 두께는 예외. 화면 크기가 달라도 리듬이 맞게 하려는 것이다 | 확정 |
+| 11 | 버튼·입력창 높이(height)는 responsive에 둔다. 손가락으로 누르기 쉽게 태블릿·모바일에서 한 단계 커진다 | 확정 |
 
 ## 03-naming · Naming (이름·설명 규칙)
 
@@ -418,6 +422,7 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 |---|---|---|---|
 | primitive | width | width / 값 | • width/1280 |
 | primitive | columns | columns / 값 | • columns/12 |
+| primitive | height | height / 값 | • height/40 |
 | primitive | spacing | spacing / 값 | • spacing/16 |
 | primitive | color | color / 기본 색 / 단계(0~100) | • color/primary/50 |
 | primitive | typo | typo / 속성 / 값 | • typo/size/16 |
@@ -430,6 +435,7 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | theme | color | color / 대상 / 역할(없어도 됨) / 강도(없어도 됨) / 상태. 역할이 status이면 status 다음에 결과 종류(danger · warning · success · info)를 붙인다 | • color/bg/brand/hover<br>• color/text/status/danger/default |
 | responsive | grid | grid / 속성 | • grid/gutter |
 | responsive | spacing | spacing / 종류 / 단계(없어도 됨) | • spacing/page<br>• spacing/section/m |
+| responsive | height | height / 단계 | • height/m |
 | responsive | typo | typo / family / 글꼴 종류 | • typo/family/sans |
 | responsive | typo | typo / 글자 스타일 / 속성 | • typo/body-m/size<br>• typo/heading-1/size |
 
@@ -464,7 +470,7 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | 스타일 | 공식 | 예시 | 상태 |
 |---|---|---|---|
 | 텍스트 스타일 | typo / 글자 스타일 | • typo/body-m<br>• typo/heading-1 | 확정 |
-| 효과 스타일 | shadow / 단계 | • shadow/m | 예정 |
+| 효과 스타일 | shadow / 단계 | • shadow/m | 확정 |
 
 ### 04. Description (설명 칸)
 
@@ -680,3 +686,4 @@ AI가 변수를 만들고, 화면에 연결하고, 고치고, 검증하는 순�
 | 버전 | 날짜 | 바뀐 것 | 이유 |
 |---|---|---|---|
 | v0.1 | 2026-12-03 | 처음 작성 | - |
+| v0.1 | 2026-12-05 | • 8·4배수 규칙 추가(02 Rules 10). 간격 2와 spacing/gap/2xs 삭제, 줄 높이를 4의 배수로 바꿈<br>• height를 responsive로 확정(02 Rules 11)<br>• icon(color/icon/default)·read-only·효과 스타일 shadow 확정<br>• 명암비 4.5:1 미달 색 수정: 라이트 상태 글자 4종을 60 단계로, 다크 주요 버튼 바탕을 primary 50으로. warning/60 새로 추가 | 파운데이션·컴포넌트 1차 구축, 명암비 검토(GPT) |
