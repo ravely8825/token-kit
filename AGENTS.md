@@ -350,7 +350,7 @@ primitive (실제 값) → semantic · theme · responsive (용도 이름) → c
 | primitive | opacity (예정) |  | • 40<br>• 60 |
 | primitive | motion (예정) | • duration<br>• easing | • 150<br>• 300<br>• ease-out |
 | semantic | breakpoint |  | • mobile<br>• tablet<br>• pc<br>• wide |
-| semantic | spacing | • gap<br>• padding | • 2xs … xl |
+| semantic | spacing | • gap<br>• padding | • xs … xl |
 | semantic | radius |  | • s<br>• m<br>• l<br>• full |
 | semantic | border-width |  | • default<br>• strong<br>• focus |
 | semantic | z-index (예정) |  | • dropdown<br>• modal<br>• toast |
